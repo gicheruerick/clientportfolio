@@ -97,7 +97,10 @@
   );
   onScroll();
 
-  /* ---------- Reveal on scroll (staggered inside each group) ---------- */
+  /* ---------- Reveal on scroll (staggered inside each group) ----------
+     Replays in both directions: the class is added when an element enters
+     the viewport and removed when it leaves, so scrolling back up animates
+     again. */
   const revealTargets = document.querySelectorAll(
     '.about h2, .about p, .projects h2, .project1, .project2, .skills h2, .skills h4, .card, .contact h2, .contact p, .social-icons a'
   );
@@ -113,10 +116,7 @@
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('in-view');
-            revealObserver.unobserve(entry.target);
-          }
+          entry.target.classList.toggle('in-view', entry.isIntersecting);
         });
       },
       { threshold: 0.15, rootMargin: '0px 0px -6% 0px' }
